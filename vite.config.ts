@@ -1,6 +1,9 @@
 import fs from 'fs';
 import path from 'path';
+import {fileURLToPath} from 'url';
 import {defineConfig} from 'vite';
+
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 // Pure static site: no React, no TypeScript, no bundling required.
 // This config only powers the preview server and copies static assets into dist/
@@ -14,16 +17,20 @@ export default defineConfig({
       apply: 'build',
       closeBundle(error?: Error) {
         if (error) return;
-        const distDir = path.resolve(__dirname, 'dist');
+        const distDir = path.resolve(rootDir, 'dist');
         if (!fs.existsSync(distDir)) {
           fs.mkdirSync(distDir, {recursive: true});
         }
         for (const folder of ['css', 'js', 'assets']) {
-          const src = path.resolve(__dirname, folder);
+          const src = path.resolve(rootDir, folder);
           const dest = path.resolve(distDir, folder);
           if (fs.existsSync(src)) {
             fs.cpSync(src, dest, {recursive: true, force: true});
           }
+        }
+        const headersFile = path.resolve(rootDir, '_headers');
+        if (fs.existsSync(headersFile)) {
+          fs.copyFileSync(headersFile, path.resolve(distDir, '_headers'));
         }
       },
     },
