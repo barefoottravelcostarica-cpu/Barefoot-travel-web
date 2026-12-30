@@ -1,0 +1,6 @@
+{
+  "name": "Barefoot Travel Costa Rica",
+  "description": "Boutique local travel agency in Guanacaste, Costa Rica offering authentic adventures, ocean horseback riding, private catamaran sails, volcanic hikes, rainforest excursions, and cross-border Nicaragua day trips.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
